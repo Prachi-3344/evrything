@@ -1,281 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
     <title>EVRYTHING - Online Shopping Demo</title>
 
-<meta name="description"
-content="Explore fashion, electronics, groceries, beauty and more with EVRYTHING.">
+    <meta name="description"
+        content="EVRYTHING is an online shopping demo featuring fashion, electronics, groceries, beauty and more.">
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <meta name="google-site-verification" content="o-127LtORIhlOYRuwTMSU4B79go28jz8n-ZUgLduvJs" />
 </head>
-
 <body>
-
-    <header>
-        <div class="top-message">Your favourite things, delivered to your doorstep!</div>
-
-        <nav class="navbar">
-            <a href="#" class="logo">EVRY<span>THING.</span></a>
-
-            <div class="search-box">
-                <input type="text" id="searchInput" placeholder="Search for anything...">
-                <button onclick="searchProducts()">⌕</button>
-            </div>
-
-            <div class="nav-actions">
-                <button onclick="showMessage('Login feature coming soon!')">👤 Account</button>
-                <button onclick="showMessage('Your wishlist is coming soon!')">♡ Wishlist</button>
-                <button onclick="showCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
-            </div>
-        </nav>
-
-        <div class="category-nav">
-            <a href="#categories">All Categories</a>
-            <a href="#products">Groceries</a>
-            <a href="#products">Food</a>
-            <a href="#products">Beauty</a>
-            <a href="#products">Fashion</a>
-            <a href="#products">Kids</a>
-            <a href="#products">Electronics</a>
-        </div>
-    </header>
-
-    <main>
-        <section class="hero">
-            <div class="hero-content">
-                <span class="offer-tag">ONE APP. ENDLESS CHOICES.</span>
-                <h1>Everything you love.<br><span>All in one place.</span></h1>
-                <p>Shop groceries, fashion, beauty, food and so much more. Your world of shopping starts here!</p>
-                <a href="#categories" class="shop-btn">Explore Now →</a>
-            </div>
-            <div class="hero-art">
-                <div class="hero-circle">EV</div>
-                <span class="floating-item item-one">🛍️</span>
-                <span class="floating-item item-two">🍕</span>
-                <span class="floating-item item-three">💄</span>
-                <span class="floating-item item-four">🎧</span>
-            </div>
-        </section>
-
-        <section class="delivery-strip">
-            <div>⚡ <strong>Instant Delivery</strong><small>Everyday essentials</small></div>
-            <div>🚚 <strong>Fast Delivery</strong><small>At your doorstep</small></div>
-            <div>🔒 <strong>Secure Payments</strong><small>Shop with confidence</small></div>
-            <div>🎁 <strong>Exciting Offers</strong><small>More savings for you</small></div>
-        </section>
-
-        <section class="section" id="categories">
-            <div class="section-heading">
-                <div>
-                    <span class="eyebrow">EXPLORE OUR WORLD</span>
-                    <h2>Shop by Category</h2>
-                </div>
-                <a href="#products">View all →</a>
-            </div>
-
-
-            <div class="category-grid">
-
-                <a class="category-card grocery" href="#products" onclick="filterCategory('groceries')">
-                    <span>🥑</span>
-                    <h3>Groceries</h3>
-                    <p>Fresh everyday essentials</p>
-                </a>
-
-                <a class="category-card food" href="#products" onclick="filterCategory('food')">
-                    <span>🍔</span>
-                    <h3>Food & Drinks</h3>
-                    <p>Delicious cravings</p>
-                </a>
-
-                <a class="category-card beauty" href="#products" onclick="filterCategory('beauty')">
-                    <span>💄</span>
-                    <h3>Beauty</h3>
-                    <p>Glow your way</p>
-                </a>
-
-                <a class="category-card fashion" href="#products" onclick="filterCategory('fashion')">
-                    <span>👗</span>
-                    <h3>Fashion</h3>
-                    <p>Style starts here</p>
-                </a>
-
-                <a class="category-card kids" href="#products" onclick="filterCategory('kids')">
-                    <span>🧸</span>
-                    <h3>Kids</h3>
-                    <p>Little joys & toys</p>
-                </a>
-
-                <a class="category-card electronics" href="#products" onclick="filterCategory('electronics')">
-                    <span>🎧</span>
-                    <h3>Electronics</h3>
-                    <p>Smart choices</p>
-                </a>
-
-            </div>
-
-        </section>
-
-        <section class="promo">
-            <div>
-                <span>THE BIG SHOPPING FEST</span>
-                <h2>Good things.<br>Better prices.</h2>
-                <p>Discover exciting deals across your favourite categories.</p>
-                <a href="#products">Shop the deals →</a>
-            </div>
-            <div class="promo-emoji">🎁 🛍️ ✨</div>
-        </section>
-
-        <section class="section" id="products">
-            <div class="section-heading">
-                <div>
-                    <span class="eyebrow">HANDPICKED FOR YOU</span>
-                    <h2>Trending Products</h2>
-                </div>
-                <span class="trending-label">✦ Popular picks</span>
-            </div>
-
-
-            <div class="product-grid" id="productGrid">
-
-                <!-- PRODUCT 1 -->
-                <article class="product-card" data-name="fresh fruits grocery groceries">
-                    <div class="product-image green-bg">
-                        <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=500"
-                            alt="Fresh fruits">
-                        <span class="discount">20% OFF</span>
-                    </div>
-                    <div class="product-info">
-                        <small>GROCERIES</small>
-                        <h3>Fresh Fruit Basket</h3>
-                        <p>₹199 <del>₹249</del></p>
-                        <button onclick="addToCart('Fresh Fruit Basket',199)">Add to Cart +</button>
-                    </div>
-                </article>
-
-                <!-- PRODUCT 2 -->
-                <article class="product-card" data-name="pizza food">
-                    <div class="product-image orange-bg">
-                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500"
-                            alt="Cheese pizza">
-                        <span class="discount">BESTSELLER</span>
-                    </div>
-                    <div class="product-info">
-                        <small>FOOD</small>
-                        <h3>Cheese Pizza</h3>
-                        <p>₹249 <del>₹299</del></p>
-                        <button onclick="addToCart('Cheese Pizza',249)">Add to Cart +</button>
-                    </div>
-                </article>
-
-                <!-- PRODUCT 3 -->
-                <article class="product-card" data-name="makeup lipstick beauty">
-                    <div class="product-image pink-bg">
-                        <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=500"
-                            alt="Luxury lipstick">
-                        <span class="discount">15% OFF</span>
-                    </div>
-                    <div class="product-info">
-                        <small>BEAUTY</small>
-                        <h3>Luxury Lipstick</h3>
-                        <p>₹349 <del>₹399</del></p>
-                        <button onclick="addToCart('Luxury Lipstick',349)">Add to Cart +</button>
-                    </div>
-                </article>
-
-                <!-- PRODUCT 4 -->
-                <article class="product-card" data-name="headphones electronics">
-                    <div class="product-image purple-bg">
-                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
-                            alt="Wireless headphones">
-                        <span class="discount">NEW</span>
-                    </div>
-                    <div class="product-info">
-                        <small>ELECTRONICS</small>
-                        <h3>Wireless Headphones</h3>
-                        <p>₹999 <del>₹1299</del></p>
-                        <button onclick="addToCart('Wireless Headphones',999)">Add to Cart +</button>
-                    </div>
-                </article>
-
-            </div>
-
-            <p id="noResults" hidden>No products found. Try another search!</p>
-
-        </section>
-    </main>
-
-    <footer>
-        <a href="#" class="logo">EVRY<span>THING.</span></a>
-        <p>Everything you need. One destination.</p>
-        <p class="copyright">© 2026 EVRYTHING. All rights reserved.</p>
-    </footer>
-
-    <div id="cartPanel" class="cart-panel">
-        <div class="cart-header">
-            <h2>Your Shopping Cart</h2>
-            <button onclick="closeCart()">✕</button>
-        </div>
-        <div id="cartItems"></div>
-        <div class="cart-total">Total: ₹<span id="cartTotal">0</span></div>
-
-        <button class="checkout-btn" onclick="checkout()">
-            Proceed to Checkout
-        </button>
+<header>
+  <div class="top-message">EVRYTHING is a shopping demo — no real orders or payments.</div>
+  <nav class="navbar wrap" aria-label="Main navigation">
+    <a class="logo" href="#">EVRY<span>THING.</span></a>
+    <form class="search-box" id="searchForm"><input id="searchInput" type="search" placeholder="Search your favourites..." aria-label="Search products"><button type="submit" aria-label="Search">⌕</button></form>
+    <div class="nav-actions">
+      <button id="themeBtn" class="icon-btn" aria-label="Toggle dark mode" title="Toggle dark mode">☾</button>
+      <button id="accountBtn">Account</button>
+      <button id="wishlistBtn">♡ <span>Wishlist</span> <b id="wishCount">0</b></button>
+      <button id="cartBtn" class="primary">Cart <b id="cartCount">0</b></button>
     </div>
-    <button class="checkout-btn" onclick="checkout()">
-        Proceed to Checkout
-    </button>
-
-    <div id="toast" class="toast"></div>
-
-    <div id="successPanel" class="success-panel" hidden>
-        <div class="success-icon">✓</div>
-
-        <h2>Order Successful!</h2>
-
-        <p>Your demo order has been placed successfully.</p>
-
-        <p>Thank you for shopping with EVRYTHING!</p>
-
-        <button onclick="closeSuccess()">
-            Continue Shopping
-        </button>
+  </nav>
+  <div class="category-nav wrap" id="navCategories">
+    <button data-filter="all" class="active">All products</button><button data-filter="groceries">Groceries</button><button data-filter="food">Food</button><button data-filter="beauty">Beauty</button><button data-filter="fashion">Fashion</button><button data-filter="kids">Kids</button><button data-filter="electronics">Electronics</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-content"><span class="kicker">THE EVERYDAY EDIT</span><h1>Good things.<br> <em>All in one place.</em></h1><p>Fresh groceries, tasty favourites, beauty essentials and clever tech. Discover your next favourite.</p><a class="primary btn" href="#products">Explore the collection <span>→</span></a></div>
+    <div class="hero-art" aria-hidden="true"><img class="hero-main" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop" alt=""><img class="hero-small" src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=400&auto=format&fit=crop" alt=""><div class="hero-note">Everyday<br><strong>favourites.</strong></div></div>
+  </section>
+  <section class="benefits" aria-label="Demo features"><div>◈ <span><strong>Curated collection</strong><small>Browse by category</small></span></div><div>♡ <span><strong>Save favourites</strong><small>Your personal wishlist</small></span></div><div>▤ <span><strong>Demo checkout</strong><small>Try payment methods safely</small></span></div></section>
+  <section class="section" id="categories"><div class="section-heading"><h2>Shop by category</h2><button class="text-btn" data-filter="all">View all →</button></div>
+    <div class="category-grid">
+      <button class="category-card grocery" data-filter="groceries"><span>🥑</span>Groceries</button><button class="category-card food" data-filter="food"><span>🍕</span>Food & drinks</button><button class="category-card beauty" data-filter="beauty"><span>💄</span>Beauty</button><button class="category-card fashion" data-filter="fashion"><span>👕</span>Fashion</button><button class="category-card kids" data-filter="kids"><span>🧸</span>Kids</button><button class="category-card electronics" data-filter="electronics"><span>🎧</span>Electronics</button>
     </div>
-    <script src="script.js"></script>
-</body>
-<div id="checkoutPanel" class="checkout-panel" hidden>
-    <h2>Checkout</h2>
-
-    <form onsubmit="placeOrder(event)">
-        <label>Full Name</label>
-        <input type="text" placeholder="Demo Customer" required>
-
-        <label>Mobile Number</label>
-        <input type="tel" placeholder="Demo number" required>
-
-        <label>Delivery Address</label>
-        <textarea placeholder="Demo address" required></textarea>
-
-        <label>Payment Method</label>
-        <select>
-            <option>Cash on Delivery (Demo)</option>
-        </select>
-
-        <h3>Total: ₹<span id="checkoutTotal">0</span></h3>
-
-        <button type="submit">Place Order</button>
-
-        <button type="button" onclick="closeCheckout()">
-            Cancel
-        </button>
-    </form>
-</div>
-
-</html>
+  </section>
+  <section class="section" id="products"><div class="section-heading"><div><h2 id="collectionTitle">Trending products</h2><p class="muted" id="resultCount"></p></div><label class="sort-label">Sort <select id="sortProducts"><option value="default">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label></div>
+    <div class="product-grid" id="productGrid">
+      <article class="product-card" data-id="fruit" data-category="groceries" data-price="199" data-keywords="fresh fruits grocery basket"><div class="product-image"><button class="product-photo" type="button" aria-label="View Fresh Fruit Basket"><img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=600" alt="Fresh Fruit Basket" loading="lazy"></button><span class="discount">20% off</span><button class="heart" aria-label="Save Fresh Fruit Basket" aria-pressed="false">♡</button></div><div class="product-info"><small>Groceries</small><h3><button class="product-name">Fresh Fruit Basket</button></h3><div class="price">₹199 <del>₹249</del></div><button class="primary add-btn">Add to cart <span>+</span></button></div></article>
+      <article class="product-card" data-id="pizza" data-category="food" data-price="249" data-keywords="cheese pizza meals"><div class="product-image"><button class="product-photo" type="button" aria-label="View Cheese Pizza"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600" alt="Cheese Pizza" loading="lazy"></button><span class="discount">Popular</span><button class="heart" aria-label="Save Cheese Pizza" aria-pressed="false">♡</button></div><div class="product-info"><small>Food</small><h3><button class="product-name">Cheese Pizza</button></h3><div class="price">₹249 <del>₹299</del></div><button class="primary add-btn">Add to cart <span>+</span></button></div></article>
+      <article class="product-card" data-id="lipstick" data-category="beauty" data-price="349" data-keywords="makeup lipstick"><div class="product-image"><button class="product-photo" type="button" aria-label="View Luxury Lipstick"><img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=600" alt="Luxury Lipstick" loading="lazy"></button><span class="discount">12% off</span><button class="heart" aria-label="Save Luxury Lipstick" aria-pressed="false">♡</button></div><div class="product-info"><small>Beauty</small><h3><button class="product-name">Luxury Lipstick</button></h3><div class="price">₹349 <del>₹399</del></div><button class="primary add-btn">Add to cart <span>+</span></button></div></article>
+      <article class="product-card" data-id="headphones" data-category="electronics" data-price="999" data-keywords="wireless headphones audio"><div class="product-image"><button class="product-photo" type="button" aria-label="View Wireless Headphones"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600" alt="Wireless Headphones" loading="lazy"></button><span class="discount">New</span><button class="heart" aria-label="Save Wireless Headphones" aria-pressed="false">♡</button></div><div class="product-info"><small>Electronics</small><h3><button class="product-name">Wireless Headphones</button></h3><div class="price">₹999 <del>₹1299</del></div><button class="primary add-btn">Add to cart <span>+</span></button></div></article>
+    </div><div id="noResults" class="empty" hidden><p id="emptyText"></p><button class="secondary" data-filter="all">View all products</button></div>
+  </section>
+  <section class="promo"><div><h2>Make it yours.</h2><p>Save the things you love and revisit your demo orders anytime on this device.</p></div><button class="secondary" id="promoAccount">Explore my account →</button></section>
+</main>
+<footer><div class="wrap footer-inner"><a href="#" class="logo">EVRY<span>THING.</span></a><div><button data-filter="all">Shop</button><button id="footerAccount">My account</button><button id="footerWish">Wishlist</button></div><p>© 2026 EVRYTHING · Shopping demo</p></div></footer>
+<dialog id="cartPanel" class="drawer"><div class="dialog-head"><h2>Your cart</h2><button class="close" data-close aria-label="Close cart">×</button></div><div id="cartItems"></div><div class="dialog-bottom"><div class="total">Subtotal <strong id="cartTotal">₹0</strong></div><button id="checkoutBtn" class="primary full">Proceed to checkout →</button></div></dialog>
+<dialog id="wishlistPanel" class="drawer"><div class="dialog-head"><h2>Your wishlist</h2><button class="close" data-close aria-label="Close wishlist">×</button></div><div id="wishlistItems"></div></dialog>
+<dialog id="accountPanel" class="panel"><div class="dialog-head"><h2>My account</h2><button class="close" data-close aria-label="Close account">×</button></div><p class="muted">Demo profile stored on this device only. No password or personal information needed.</p><div id="profileArea"></div><div class="account-nav"><button id="accountOrders" class="secondary">My orders</button><button id="accountWish" class="secondary">Wishlist</button></div><h3 class="subheading">Order history</h3><div id="orderItems"></div></dialog>
+<dialog id="checkoutPanel" class="panel"><div class="dialog-head"><h2>Checkout</h2><button class="close" data-close aria-label="Cancel checkout">×</button></div><p class="notice">Practice checkout. No delivery, real payment, or personal information is collected.</p><form id="checkoutForm"><div class="demo-address"><strong>Demo Customer</strong><span>Sample delivery address · Demo City</span></div><fieldset><legend>Choose a demo payment method</legend><label class="pay-option"><input type="radio" name="payment" value="UPI" checked><span><strong>UPI</strong><small>Google Pay, PhonePe, Paytm (simulation)</small></span></label><label class="pay-option"><input type="radio" name="payment" value="Card"><span><strong>Credit / debit card</strong><small>No card numbers required</small></span></label><label class="pay-option"><input type="radio" name="payment" value="Net banking"><span><strong>Net banking</strong><small>Simulated bank payment</small></span></label><label class="pay-option"><input type="radio" name="payment" value="Wallet"><span><strong>Digital wallet</strong><small>Simulated wallet payment</small></span></label><label class="pay-option"><input type="radio" name="payment" value="Cash on delivery"><span><strong>Cash on delivery</strong><small>Simulated order only</small></span></label></fieldset><div class="total">Total <strong id="checkoutTotal">₹0</strong></div><button id="placeBtn" class="primary full" type="submit">Simulate payment & order</button></form></dialog>
+<dialog id="successPanel" class="panel success"><div class="success-icon">✓</div><h2>Demo order successful!</h2><p id="successText"></p><p class="muted">No money was transferred and no products will be shipped.</p><button id="viewOrders" class="primary full">View my orders</button><button data-close class="secondary full">Continue shopping</button></dialog>
+<dialog id="productPanel" class="panel"><div class="dialog-head"><h2>Product details</h2><button class="close" data-close aria-label="Close details">×</button></div><div id="productDetail"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body></html>
